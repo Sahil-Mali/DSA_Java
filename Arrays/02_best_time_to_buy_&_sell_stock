@@ -1,0 +1,21 @@
+//121. Best time to buy & sell stock
+//using kadane's algorithm
+//T.C = O(n)
+
+class Solution {
+    public int maxProfit(int[] prices) {
+        int minSofar = prices[0];
+        int ans = 0;
+
+        for (int i=1;i<prices.length;i++){
+            // int profit = prices[i]-minSofar;
+            // if (profit > ans){
+            //     ans = profit;
+            // }
+            ans = Math.max(ans,prices[i]-minSofar);
+            minSofar = Math.min(prices[i], minSofar);
+        }
+        return ans;
+        
+    }
+}
